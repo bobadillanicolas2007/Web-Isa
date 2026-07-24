@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marck+Script&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     CANVAS DE PARTÍCULAS / ESTRELLAS (fondo animado, JS lo llena)
+     ============================================================ -->
+<canvas id="stars-canvas"></canvas>
+<canvas id="petals-canvas"></canvas>
+
+<!-- ============================================================
+     PANTALLA DE INICIO
+     ============================================================ -->
+<section id="intro-screen">
+  <div id="intro-sky"></div>
+  <div class="intro-content">
+    <p id="intro-typewriter" class="typewriter-text"></p>
+    <button id="enter-btn" class="btn-elegant intro-btn" hidden>
+      <span class="btn-heart">❤</span> Entrar
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     BOTÓN DE MÚSICA (flotante, visible tras entrar)
+     ============================================================ -->
+<button id="music-toggle" class="music-btn" hidden aria-label="Activar música">
+  <span id="music-icon">🔊</span>
+  <span id="music-label">Activar música</span>
+</button>
+
+<!--
+  ► PARA CAMBIAR LA MÚSICA:
+  Reemplaza el archivo "music/song.mp3" por tu propia canción
+  (mantén el mismo nombre, o cambia el atributo src de abajo).
+-->
+<audio id="bg-music" loop preload="none">
+  <source src="Feid, Granuja - 50 MIL PIEX (Visualizer).mp3" type="audio/mpeg">
+</audio>
+
+<!-- ============================================================
+     CONTENIDO PRINCIPAL (oculto hasta pulsar "Entrar")
+     ============================================================ -->
+<main id="main-content" hidden>
+
+  <!-- ---------- CARTA INTERACTIVA ---------- -->
+  <section class="section" id="letter-section">
+    <p class="section-eyebrow">antes de todo</p>
+    <h2 class="section-title">Una carta para ti</h2>
+    <p class="section-hint">Toca el sobre</p>
+
+    <div id="envelope-wrap">
+      <div id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-letter-peek"></div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-seal">❤</div>
+      </div>
+
+      <!-- La carta que sale del sobre -->
+      <div id="letter-paper">
+        <div class="letter-inner">
+          <!--
+            ► ESCRIBE TU CARTA AQUÍ.
+            Puedes usar <p> para cada párrafo. Se conservará el estilo
+            de "papel" y la fuente manuscrita del título.
+          -->
+          <p class="letter-signature-top">Para ti,</p>
+          <p class="letter-body-text">
+          Isabelita mi amor, quiero que sepas que eres la persona mas importante en mi vida y que cada momento a tu lado es una bendicion. Desde que te conoci mi vida cambio para mejor y no puedo imaginar un futuro sin ti. Eres mi compañera, mi confidente y por eso te amo amo mucho.
+          </p>
+          <p class="letter-body-text">
+            Y como una vez le dije a tu mamá, Eres lo mejor que me ha pasado, por que siempre ha estado para mi en mis peores momentos, en mi momentos mas duros, tambien en mis mejores momentos y siempre ahi apoyandome y sacando lo mejor de mi y haciendo mejor persona y por eso es que te amo tanto mi corazon de melon.
+          </p>
+          <p class="letter-signature">— con todo mi amor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- LÍNEA DE TIEMPO DE RECUERDOS ---------- -->
+  <section class="section" id="memories-section">
+    <p class="section-eyebrow">nuestra historia</p>
+    <h2 class="section-title">Recuerdos</h2>
+
+    <div class="timeline" id="timeline">
+      <!--
+        ► PARA AGREGAR TUS FOTOS:
+        Reemplaza cada <div class="memory-photo"> por:
+        <img src="images/tu-foto.jpg" alt="descripción">
+        y cambia la fecha y el texto de cada tarjeta.
+        Puedes copiar/pegar un bloque .memory-item completo para
+        agregar más recuerdos.
+      -->
+      <div class="memory-item">
+        <div class="memory-photo" data-placeholder="1">
+          <img src="FOTO 1.JPG" alt="Recuerdo 1" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+        </div>
+        <div class="memory-info">
+          <span class="memory-date">13 · 02 · 2025</span>
+          <p class="memory-text">El mejor dia que pude tener contigo en nuestros inicios.</p>
+        </div>
+      </div>
+
+      <div class="memory-item">
+        <div class="memory-photo" data-placeholder="2">
+          <img src="FOTO 2.JPG" alt="Recuerdo 2" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+        </div>
+        <div class="memory-info">
+          <span class="memory-date">26 · 12 · 2024</span>
+          <p class="memory-text">El dia que me invitaste al evento de tu mama, estaba muy nervioso.</p>
+        </div>
+      </div>
+
+      <div class="memory-item">
+        <div class="memory-photo" data-placeholder="3">
+          <img src="FOTO 3.JPG" alt="Recuerdo 3" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');">
+        </div>
+        <div class="memory-info">
+          <span class="memory-date">26 · 01 · 2025</span>
+          <p class="memory-text">Definitivamente el mejor dia de mi vida, el mejor. Y aqui uno de los momentos mas bonitos contigo en nuestros inicios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- VIDEO ---------- -->
+  <section class="section" id="video-section">
+    <p class="section-eyebrow">escúchame</p>
+    <h2 class="section-title">Un mensaje para ti ❤️</h2>
+
+    <div class="video-frame">
+      <!--
+        ► PARA CAMBIAR EL VIDEO:
+        Reemplaza el archivo "videos/video.mp4" por el tuyo
+        (mantén el mismo nombre, o cambia el atributo src de abajo).
+      -->
+      <video id="love-video" controls playsinline preload="metadata">
+        <source src="IMG_5446.MOV" type="video/mp4">
+        Tu navegador no soporta el video.
+      </video>
+    </div>
+
+    <p id="video-end-message" class="video-end-message typewriter-text"></p>
+  </section>
+
+  <!-- ---------- RAZONES POR LAS QUE TE AMO ---------- -->
+  <section class="section" id="reasons-section">
+    <p class="section-eyebrow">14 razones</p>
+    <h2 class="section-title">¿Por qué te amo?</h2>
+
+    <div class="reason-card">
+      <p id="reason-text">Toca el botón y descubre una razón&hellip;</p>
+    </div>
+
+    <button id="reason-btn" class="btn-elegant">✨ Descúbrelo</button>
+  </section>
+
+  <!-- ---------- CONTADOR ---------- -->
+  <section class="section" id="counter-section">
+    <p class="section-eyebrow">cada segundo cuenta</p>
+    <h2 class="section-title">Han pasado&hellip;</h2>
+
+    <div class="counter-grid">
+      <div class="counter-block">
+        <span id="count-days" class="counter-number">0</span>
+        <span class="counter-label">días</span>
+      </div>
+      <div class="counter-block">
+        <span id="count-hours" class="counter-number">0</span>
+        <span class="counter-label">horas</span>
+      </div>
+      <div class="counter-block">
+        <span id="count-minutes" class="counter-number">0</span>
+        <span class="counter-label">minutos</span>
+      </div>
+      <div class="counter-block">
+        <span id="count-seconds" class="counter-number">0</span>
+        <span class="counter-label">segundos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- FINAL ---------- -->
+  <section class="section" id="final-section">
+    <div id="final-heart">❤</div>
+    <p id="final-line-1" class="final-line"></p>
+    <p id="final-line-2" class="final-line typewriter-text"></p>
+  </section>
+
+</main>
+
+<!-- Corazones flotantes con mensajes ocultos (inyectados por JS) -->
+<div id="floating-hearts"></div>
+
+<!-- Popup para mensajes sorpresa de los corazones -->
+<div id="secret-popup" class="secret-popup" hidden>
+  <p id="secret-popup-text"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
